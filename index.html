@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planificador de Cursos y Notas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Planificador de Promedio Ponderado</h1>
+
+    <section class="configuracion">
+      <h2>Configuración de tu universidad</h2>
+
+      <div class="campo">
+        <label for="notaMaxima">Nota máxima de la escala:</label>
+        <input type="number" id="notaMaxima" value="20" min="1" step="any">
+      </div>
+
+      <div class="campo">
+        <label for="notaMinima">Nota mínima para aprobar:</label>
+        <input type="number" id="notaMinima" value="11" min="0" step="any">
+      </div>
+
+      <div class="campo">
+        <label>
+          <input type="checkbox" id="redondeo" checked>
+          ¿Tu universidad redondea el 0.5 a favor? (Ej: 10.5 sube a 11)
+        </label>
+      </div>
+    </section>
+
+    <section class="cursos">
+      <h2>Mis cursos del ciclo</h2>
+
+      <div class="cursos-form">
+        <input type="text" id="nombreCurso" placeholder="Ej: Estructuras de Datos">
+        <input type="number" id="creditosCurso" placeholder="Créditos" min="1" step="any">
+        <button id="btnAgregarCurso">Crear curso</button>
+      </div>
+
+      <div id="listaCursos"></div>
+
+      <div class="resumen-ciclo">
+        <span>Créditos totales: <strong id="totalCreditos">0</strong></span>
+        <span>Promedio ponderado del ciclo: <strong id="promedioCiclo">0.00</strong></span>
+      </div>
+    </section>
+
+    <p id="sinCursoMensaje" class="aviso-vacio">
+      Crea y selecciona un curso arriba para empezar a registrar sus evaluaciones.
+    </p>
+
+    <div id="panelCursoActivo" class="oculto">
+      <section class="formulario">
+        <h2 id="tituloCursoActivo">Evaluaciones del curso</h2>
+        <input type="text" id="nombre" placeholder="Ej: Examen Parcial">
+        <input type="number" id="nota" placeholder="Nota obtenida" min="0" step="any">
+        <input type="number" id="peso" placeholder="Peso (%)" min="1" max="100" step="any">
+        <button id="btnAgregar">Agregar evaluación</button>
+      </section>
+
+      <section class="resultados">
+        <h2>Detalle de evaluaciones</h2>
+        <ul id="listaEvaluaciones"></ul>
+        <p>Promedio acumulado del curso: <strong id="promedioActual">0.00</strong></p>
+        <p id="mensajeFinal"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
